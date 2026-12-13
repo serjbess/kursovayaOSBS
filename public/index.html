@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тема 44 — серии неудачных входов</title>
+<style>
+  body { max-width: 980px; margin: 30px auto; padding: 0 16px; font: 16px/1.5 sans-serif; }
+  label { display: block; margin: 8px 0; }
+  input, button { font: inherit; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+  th, td { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  #status { min-height: 1.5em; }
+</style>
+<h1>Выявление серии неудачных входов</h1>
+<p>Загрузите журнал JSONL (поля t, user, ip, result). Предупреждение создаётся, когда число неудач
+пары user+ip в окне [t − windowSeconds, t] достигает threshold.</p>
+<form id="form">
+  <label>Файл JSONL <input id="file" type="file" required></label>
+  <label>windowSeconds <input id="win" type="number" min="1" step="1" value="3" required></label>
+  <label>threshold <input id="thr" type="number" min="1" step="1" value="3" required></label>
+  <button id="send" type="submit">Отправить</button>
+  <button id="refresh" type="button">Обновить</button>
+</form>
+<p id="status" aria-live="polite"></p>
+<table>
+  <thead><tr><th>Задание</th><th>Состояние</th><th>Создано (UTC)</th><th>Завершено (UTC)</th>
+  <th>Параметры</th><th>Итог</th></tr></thead>
+  <tbody id="jobs"></tbody>
+</table>
+<script src="/app.js"></script>
+</html>
